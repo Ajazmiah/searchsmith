@@ -1,0 +1,18 @@
+# ---- dependencies (agent + client + anywhere) ----
+**/node_modules
+
+# ---- env files / secrets (agent + client + anywhere) ----
+**/.env
+**/.env.*
+!**/.env.example
+
+# ---- build output ----
+**/dist
+**/build
+**/out
+**/.next
+**/*.tsbuildinfo
+
+# ---- misc ----
+.DS_Store
+*.log

@@ -68,14 +68,14 @@ function validateUrl(url: string) {
     try {
         const parsed = new URL(url)
 
-        if (!/^https:$/.test(parsed.protocol)) {
+        if (!/^https?:$/.test(parsed.protocol)) {
             throw new Error('Only http/https are supported')
         }
 
         return parsed.toString();
     }
     catch (err) {
-        return new Error("Invalid URL")
+        throw new Error("Invalid URL")
     }
 }
 
@@ -88,5 +88,5 @@ async function safeText(res: Response) {
 }
 
 function collapseWhitespace(s: string) {
-    return s.replace(/\s+/g, "").trim();
+    return s.replace(/\s+/g, " ").trim();
 }

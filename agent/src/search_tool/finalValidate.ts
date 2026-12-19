@@ -22,6 +22,7 @@ export const finalValidateAndPolish = RunnableLambda.from(
 
         if (parsed2.success) return parsed2.data
 
+        throw new Error("Failed to produce a valid search answer after repair")
     }
 )
 
@@ -58,7 +59,7 @@ async function repairSearchAns(obj: any): Promise<{ answer: string; sources: str
 
 function extractJson(input: string) {
     const start = input.indexOf("{")
-    const end = input.indexOf("}")
+    const end = input.lastIndexOf("}")
 
     if (start === -1 || end === -1 || end <= start) return {}
 
